@@ -1,0 +1,822 @@
+/* ═══════════════════════════════════════════════════════
+   GRAPILLON — style.css
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── @font-face ──────────────────────────────────────── */
+@font-face {
+  font-family: 'PPEditorialOld';
+  src: url('typo/pp_editorial/PPEditorialOld-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPEditorialOld';
+  src: url('typo/pp_editorial/PPEditorialOld-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPEditorialOld';
+  src: url('typo/pp_editorial/PPEditorialOld-Ultralight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPEditorialOld';
+  src: url('typo/pp_editorial/PPEditorialOld-UltralightItalic.otf') format('opentype');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPEditorialOld';
+  src: url('typo/pp_editorial/PPEditorialOld-Ultrabold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPEditorialOld';
+  src: url('typo/pp_editorial/PPEditorialOld-UltraboldItalic.otf') format('opentype');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─── Custom Properties ───────────────────────────────── */
+:root {
+  --creme:       #faf8f0;
+  --encre:       #1c1a16;
+  --fleurdvigne: #fff1a6;
+  --pollen:      #c8a44a;
+  --sable:       #ece7db;
+  --encre-50:    rgba(28, 26, 22, 0.5);
+  --encre-70:    rgba(28, 26, 22, 0.7);
+
+  --font-serif:  'PPEditorialOld', Georgia, serif;
+
+  --header-h:    76px;
+  --pad-x:       clamp(24px, 5vw, 80px);
+  --section-v:   clamp(64px, 9vw, 128px);
+}
+
+/* ─── Reset & Base ────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--creme);
+  color: var(--encre);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ─── Curseur ─────────────────────────────────────────── */
+a,
+button,
+[role="button"],
+.interactive {
+  cursor: none;
+}
+
+/* Curseur custom à deux états fixes : blanc par défaut (asset
+   source), noir via filter: invert(1) sur fond clair. Pas de
+   transition sur le filtre pour éviter un gris intermédiaire. */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 32px;
+  background-image: url('cursor/cursor-32.png?v=2');
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-light {
+  filter: invert(1);
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad-x);
+  background-color: var(--creme);
+  transition: background-color 0.4s ease;
+}
+
+/* Sur les sections sombres (hero, plein cadre...), le header
+   redevient transparent pour laisser voir la photo/vidéo en
+   dessous. Partout ailleurs il reste opaque : sans ça, le texte
+   défile "à travers" le header au scroll et chevauche le logo. */
+.header--over-dark {
+  background-color: transparent;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.header__logo img {
+  height: 52px;
+  width: auto;
+  transition: filter 0.4s ease;
+}
+
+.header--over-dark .header__logo img {
+  filter: brightness(0) invert(1);
+}
+
+.header__menu-btn {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s;
+}
+
+.header__menu-btn:hover {
+  opacity: 0.6;
+}
+
+.header__menu-btn img {
+  width: 46px;
+  height: auto;
+  transition: filter 0.4s ease;
+  transform: rotate(90deg);
+}
+
+.header--menu-dark .header__menu-btn img {
+  filter: brightness(0) invert(1);
+}
+
+/* ─── Menu Overlay ────────────────────────────────────── */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--encre);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--section-v) var(--pad-x);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.menu-overlay.is-open {
+  visibility: visible;
+  pointer-events: all;
+}
+
+.menu-overlay__close {
+  position: absolute;
+  top: calc(var(--header-h) / 2);
+  right: var(--pad-x);
+  transform: translateY(-50%);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 248, 240, 0.55);
+  transition: color 0.25s;
+}
+
+.menu-overlay__close:hover {
+  color: var(--creme);
+}
+
+.menu-overlay__nav {
+  list-style: none;
+}
+
+.menu-overlay__nav li {
+  overflow: hidden;
+}
+
+.menu-overlay__nav a {
+  display: block;
+  font-weight: 200;
+  font-style: italic;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  color: var(--creme);
+  line-height: 1.1;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+.menu-overlay__nav a:hover {
+  color: var(--fleurdvigne);
+}
+
+.menu-overlay__secondary {
+  margin-top: 48px;
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.menu-overlay__secondary a {
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 248, 240, 0.4);
+  transition: color 0.25s;
+}
+
+.menu-overlay__secondary a:hover {
+  color: var(--creme);
+}
+
+/* ─── Hero ────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  background-color: var(--encre);
+  background-image: url('img/home2.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(28, 26, 22, 0.15) 0%,
+    rgba(28, 26, 22, 0.6)  100%
+  );
+}
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 var(--pad-x) clamp(48px, 8vw, 96px);
+}
+
+.hero__eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fleurdvigne);
+  margin-bottom: 18px;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-weight: 200;
+  font-style: normal;
+  /* 6 vw garantit la tenue sur une seule ligne à tout viewport ;
+     max capé à 7 rem pour les très grands écrans.               */
+  font-size: clamp(1.5rem, 6vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--creme);
+  margin-bottom: 0;
+}
+
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 248, 240, 0.5);
+}
+
+.hero__scroll-line {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ─── Section Brand ───────────────────────────────────── */
+.section-brand {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+  padding: var(--section-v) var(--pad-x);
+}
+
+.section-brand__image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.section-brand__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-brand__eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pollen);
+  margin-bottom: 22px;
+}
+
+.section-brand__title {
+  font-weight: 200;
+  font-style: italic;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+
+.section-brand__body {
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.85;
+  color: var(--encre-70);
+  max-width: 46ch;
+  margin-bottom: 36px;
+}
+
+.section-brand__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  transition: opacity 0.25s;
+}
+
+.section-brand__link:hover {
+  opacity: 0.5;
+}
+
+/* ─── Section Cuvées ──────────────────────────────────── */
+.section-cuvees {
+  padding: var(--section-v) 0;
+  overflow: hidden;
+}
+
+.section-cuvees__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 var(--pad-x);
+  margin-bottom: 48px;
+}
+
+.section-cuvees__label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--encre-50);
+}
+
+.cuvees-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(28, 26, 22, 0.1);
+}
+
+.cuvee-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-right: 1px solid rgba(28, 26, 22, 0.1);
+  padding: 36px 28px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.cuvee-card:first-child {
+  border-left: 1px solid rgba(28, 26, 22, 0.1);
+}
+
+.cuvee-card:hover {
+  background-color: var(--fleurdvigne);
+}
+
+.cuvee-card__name {
+  position: relative;
+  z-index: 2;
+  display: block;
+  font-weight: 200;
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--encre);
+}
+
+.cuvee-card__desc {
+  position: relative;
+  z-index: 2;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--encre-70);
+  flex: 1;
+}
+
+.cuvee-card__motif {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom left;
+  opacity: 0.2;
+  transform: scale(0.2);
+  transform-origin: bottom left;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease-out;
+  pointer-events: none;
+}
+
+.cuvee-card:hover .cuvee-card__motif {
+  transform: scale(1);
+  opacity: 0.14;
+}
+
+/* ─── VIN BIO — Section Intro ─────────────────────────── */
+/* Pas de margin-top : l'image de gauche remplit tout le haut
+   de la page (jusqu'à top:0), le header flotte par-dessus.
+   La colonne de texte compense avec son propre padding-top.   */
+.vinbio-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+  position: relative;
+  overflow: visible;
+}
+
+.vinbio-intro__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.vinbio-intro__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.vinbio-intro__image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 26, 22, 0.18);
+}
+
+.vinbio-intro__content {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--header-h) + clamp(32px, 5vw, 56px)) clamp(32px, 5vw, 72px) clamp(48px, 6vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Centrée horizontalement dans l'espace blanc au-dessus du
+   titre. Décalée en négatif pour sortir par le haut : overflow:
+   hidden sur .vinbio-intro__content coupe net le haut du motif
+   (bras/main qui verse), seule la partie basse (panier + grappes)
+   reste visible. Pas de scrollbar créée : le clipping est local
+   au conteneur, pas au document.
+   z-index au-dessus du header (100) : la partie visible du motif
+   ne doit jamais être recouverte par le bandeau qui flotte
+   au-dessus de l'image maintenant que celle-ci remonte à top:0. */
+.vinbio-intro__illustration {
+  position: absolute;
+  top: clamp(-90px, -7vw, -45px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(220px, 26vw, 340px);
+  z-index: 150;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.vinbio-intro__title {
+  font-weight: 200;
+  font-style: italic;
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  line-height: 1.05;
+  margin-bottom: 36px;
+}
+
+.vinbio-intro__label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pollen);
+  margin-bottom: 22px;
+}
+
+.vinbio-intro__label-motif {
+  width: 20px;
+  height: auto;
+  flex-shrink: 0;
+  opacity: 1;
+}
+
+.vinbio-intro__body {
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  line-height: 1.9;
+  color: var(--encre-70);
+  max-width: 44ch;
+}
+
+.vinbio-intro__body p + p {
+  margin-top: 1.4em;
+}
+
+/* Lianes — passent derrière la photo plein cadre suivante :
+   z-index inférieur à .vinbio-fullframe, qui établit son propre
+   contexte d'empilement (z-index: 1) pour couvrir les lianes
+   partout où sa photo est présente.                            */
+.vinbio-lianes {
+  position: absolute;
+  bottom: -70px;
+  right: 0;
+  width: clamp(180px, 24vw, 360px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* ─── VIN BIO — Section Plein cadre ──────────────────── */
+.vinbio-fullframe {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* Extension ±12 % pour absorber le mouvement de parallax
+   sans exposer le fond de page en haut ou en bas.         */
+.vinbio-fullframe__bg {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  right: 0;
+  will-change: transform;
+}
+
+.vinbio-fullframe__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Footer ──────────────────────────────────────────── */
+.footer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--creme);
+  color: var(--encre);
+  padding: clamp(56px, 8vw, 112px) var(--pad-x) clamp(28px, 4vw, 48px);
+}
+
+.footer__illustration {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: 0;
+  width: clamp(180px, 21vw, 320px);
+  height: auto;
+  transform: translate(calc(var(--pad-x) + 70px), 18%);
+  opacity: 1;
+  filter: brightness(0);
+  pointer-events: none;
+}
+
+.footer__top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: clamp(40px, 7vw, 104px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.footer__nav-col h4 {
+  font-weight: 200;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--encre-50);
+  margin-bottom: 18px;
+}
+
+.footer__nav-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__nav-col a {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--encre-70);
+  transition: color 0.25s ease;
+}
+
+.footer__nav-col a:hover {
+  color: var(--pollen);
+}
+
+.footer__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.footer__copyright {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--encre-50);
+}
+
+/* ─── Utilitaires ─────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ─── Responsive — 900px ──────────────────────────────── */
+@media (max-width: 900px) {
+  .section-brand {
+    grid-template-columns: 1fr;
+  }
+
+  .section-brand__image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cuvees-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cuvees-grid .cuvee-card:nth-child(2n) {
+    border-right: 1px solid rgba(28, 26, 22, 0.1);
+  }
+
+  .vinbio-intro {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .vinbio-intro__image {
+    height: 70vw;
+    min-height: 300px;
+  }
+
+  .vinbio-intro__illustration {
+    display: none;
+  }
+
+  .vinbio-lianes {
+    display: none;
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__brand {
+    display: none;
+  }
+
+  .footer__illustration {
+    width: clamp(120px, 25vw, 200px);
+    opacity: 0.5;
+    transform: translate(-6%, 18%);
+  }
+
+  .footer__nav {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+/* ─── Responsive — 600px ──────────────────────────────── */
+@media (max-width: 600px) {
+  .cuvees-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cuvee-card {
+    border-right: none;
+    border-bottom: 1px solid rgba(28, 26, 22, 0.1);
+  }
+
+  .cuvee-card:first-child {
+    border-left: none;
+  }
+
+  .footer__illustration {
+    width: clamp(100px, 30vw, 145px);
+    opacity: 0.35;
+    transform: translate(-6%, 18%);
+  }
+
+  .footer__nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}
